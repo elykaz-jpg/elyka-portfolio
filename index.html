@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Portofolio profesional Elyka Dewi — fresh graduate SMK Teknik Komputer dan Jaringan." />
+  <meta name="theme-color" content="#fff8fa" />
+  <title>Elyka Dewi | Personal Portfolio</title>
+  <style>
+    :root {
+      --pink: #e9a9bb;
+      --pink-dark: #b96f87;
+      --pink-pale: #fff1f5;
+      --ink: #29242a;
+      --muted: #756c73;
+      --line: #f0e5e9;
+      --white: #fff;
+      --cream: #fffafb;
+      --shadow: 0 18px 50px rgba(111, 67, 83, .08);
+      --radius: 24px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; color: var(--ink); background: var(--cream);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1100px, calc(100% - 40px)); margin: auto; }
+    header {
+      position: sticky; top: 0; z-index: 20; background: rgba(255,250,251,.9);
+      backdrop-filter: blur(14px); border-bottom: 1px solid rgba(240,229,233,.8);
+    }
+    .nav { min-height: 72px; display:flex; align-items:center; justify-content:space-between; gap:20px; }
+    .brand { font-weight: 800; letter-spacing: -.04em; font-size: 1.15rem; }
+    .brand span { color: var(--pink-dark); }
+    .nav-links { display:flex; gap:24px; align-items:center; color:var(--muted); font-size:.9rem; }
+    .nav-links a:hover { color:var(--pink-dark); }
+    .menu-btn { display:none; border:0; background:var(--pink-pale); padding:10px 13px; border-radius:12px; font-size:1rem; }
+    .hero { padding: 88px 0 74px; }
+    .hero-grid { display:grid; grid-template-columns: 1.2fr .8fr; gap:50px; align-items:center; }
+    .eyebrow { display:inline-flex; gap:9px; align-items:center; color:var(--pink-dark); background:var(--pink-pale); border:1px solid #f7dce5; padding:7px 13px; border-radius:99px; font-size:.78rem; font-weight:700; letter-spacing:.04em; }
+    h1 { font-size:clamp(2.8rem, 6vw, 5rem); line-height:1.04; letter-spacing:-.065em; margin:22px 0 18px; }
+    h1 em { color:var(--pink-dark); font-style:normal; }
+    .lead { color:var(--muted); font-size:1.08rem; max-width:610px; }
+    .actions { display:flex; gap:12px; flex-wrap:wrap; margin-top:30px; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:9px; padding:13px 19px; border-radius:13px; font-weight:700; font-size:.92rem; transition:.2s; border:1px solid transparent; cursor:pointer; }
+    .btn-primary { background:var(--pink-dark); color:white; box-shadow:0 10px 22px rgba(185,111,135,.2); }
+    .btn-primary:hover { transform:translateY(-2px); background:#a95d76; }
+    .btn-secondary { border-color:var(--line); background:white; }
+    .btn-secondary:hover { border-color:var(--pink); color:var(--pink-dark); }
+    .profile-card { background:white; border:1px solid var(--line); border-radius:30px; padding:22px; box-shadow:var(--shadow); max-width:360px; justify-self:end; width:100%; }
+    .photo-frame { aspect-ratio:4/4.5; border-radius:22px; overflow:hidden; background:linear-gradient(145deg,#fae3ea,#fff7f9); display:grid; place-items:center; position:relative; }
+    .photo-frame img { width:100%; height:100%; object-fit:cover; display:none; }
+    .photo-placeholder { text-align:center; color:var(--pink-dark); padding:20px; }
+    .initials { width:112px; height:112px; border-radius:50%; display:grid; place-items:center; margin:0 auto 15px; background:#fff; border:7px solid rgba(255,255,255,.65); font-family:Georgia,serif; font-size:2.6rem; color:var(--pink-dark); box-shadow:0 10px 28px rgba(185,111,135,.13); }
+    .photo-placeholder small { display:block; color:#947783; margin-top:7px; }
+    .profile-meta { padding:17px 4px 2px; display:flex; justify-content:space-between; gap:12px; align-items:center; }
+    .profile-meta strong { display:block; }
+    .profile-meta span { color:var(--muted); font-size:.82rem; }
+    .available { color:#58866b!important; background:#eef8f1; padding:6px 10px; border-radius:99px; font-size:.72rem!important; white-space:nowrap; }
+    section { padding:78px 0; }
+    .section-head { max-width:650px; margin-bottom:32px; }
+    .kicker { color:var(--pink-dark); font-size:.76rem; font-weight:800; text-transform:uppercase; letter-spacing:.14em; }
+    h2 { font-size:clamp(2rem,4vw,2.8rem); letter-spacing:-.05em; line-height:1.15; margin:9px 0 12px; }
+    .section-desc { color:var(--muted); margin:0; }
+    .about-grid { display:grid; grid-template-columns:1fr 1fr; gap:22px; }
+    .panel { background:white; border:1px solid var(--line); border-radius:var(--radius); padding:27px; box-shadow:0 8px 28px rgba(111,67,83,.035); }
+    .panel p { color:var(--muted); margin:0; }
+    .facts { display:grid; grid-template-columns:1fr 1fr; gap:13px; margin-top:20px; }
+    .fact { background:var(--pink-pale); border-radius:15px; padding:14px; }
+    .fact small { display:block; color:var(--muted); font-size:.75rem; }
+    .fact strong { font-size:.93rem; }
+    .timeline { display:grid; gap:16px; }
+    .timeline-item { display:grid; grid-template-columns:150px 1fr; gap:22px; background:white; border:1px solid var(--line); padding:24px; border-radius:20px; }
+    .timeline-date { color:var(--pink-dark); font-size:.82rem; font-weight:800; }
+    .timeline-item h3 { margin:0 0 4px; font-size:1.08rem; }
+    .timeline-item .sub { color:var(--muted); font-size:.88rem; margin-bottom:10px; }
+    .timeline-item p, .timeline-item li { color:var(--muted); font-size:.92rem; }
+    .timeline-item ul { margin:8px 0 0; padding-left:19px; }
+    .cards { display:grid; grid-template-columns:repeat(2,1fr); gap:18px; }
+    .project { background:white; border:1px solid var(--line); border-radius:22px; padding:25px; }
+    .project-icon { width:46px; height:46px; display:grid; place-items:center; border-radius:14px; background:var(--pink-pale); font-size:1.3rem; margin-bottom:17px; }
+    .project h3 { margin:0 0 8px; }
+    .project p { color:var(--muted); margin:0 0 15px; font-size:.92rem; }
+    .tags { display:flex; flex-wrap:wrap; gap:7px; }
+    .tag { background:#fff5f7; border:1px solid #f7e3e9; color:#9b6577; padding:5px 9px; border-radius:99px; font-size:.73rem; font-weight:700; }
+    .skills-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:15px; }
+    .skill-box { background:white; border:1px solid var(--line); border-radius:18px; padding:21px; }
+    .skill-box h3 { margin:0 0 12px; font-size:1rem; }
+    .skill-box ul { color:var(--muted); margin:0; padding-left:18px; font-size:.9rem; }
+    .contact { background:linear-gradient(135deg,#fff0f4,#fffafb 65%); border:1px solid #f5e1e7; border-radius:30px; padding:40px; display:flex; justify-content:space-between; gap:30px; align-items:center; }
+    .contact h2 { margin-top:5px; }
+    .contact p { color:var(--muted); max-width:550px; }
+    footer { padding:28px 0 38px; color:#92858c; font-size:.82rem; text-align:center; }
+    .note { background:#fff9e9; color:#796943; border:1px solid #f1e6c5; padding:13px 15px; border-radius:13px; font-size:.82rem; margin-top:18px; }
+    @media (max-width:760px) {
+      .nav-links { display:none; position:absolute; top:72px; left:0; right:0; background:#fffafb; padding:18px 22px 22px; border-bottom:1px solid var(--line); flex-direction:column; align-items:flex-start; gap:14px; }
+      .nav-links.open { display:flex; }
+      .menu-btn { display:block; }
+      .hero { padding:58px 0 45px; }
+      .hero-grid { grid-template-columns:1fr; gap:34px; }
+      .profile-card { justify-self:start; max-width:330px; }
+      section { padding:58px 0; }
+      .about-grid,.cards { grid-template-columns:1fr; }
+      .skills-grid { grid-template-columns:1fr; }
+      .timeline-item { grid-template-columns:1fr; gap:5px; }
+      .contact { padding:27px; display:block; }
+      .facts { grid-template-columns:1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#home">elyka<span>.</span></a>
+      <button class="menu-btn" aria-label="Buka menu" onclick="document.querySelector('.nav-links').classList.toggle('open')">☰</button>
+      <nav class="nav-links">
+        <a href="#about">Tentang</a><a href="#experience">Pengalaman</a><a href="#projects">Proyek</a><a href="#skills">Keahlian</a><a href="#contact">Kontak</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow">✦ PERSONAL PORTFOLIO</div>
+          <h1>Halo, saya<br><em>Elyka Dewi.</em></h1>
+          <p class="lead">Fresh graduate Teknik Komputer dan Jaringan yang antusias untuk belajar, berkembang, dan memulai perjalanan profesional. Saya tertarik pada lingkungan kerja yang menghargai ketelitian, tanggung jawab, dan kerja sama tim.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#contact">Hubungi Saya ↗</a>
+            <a class="btn btn-secondary" href="#experience">Lihat Pengalaman</a>
+          </div>
+        </div>
+        <aside class="profile-card">
+          <div class="photo-frame">
+            <!-- Ganti foto-profil.jpg dengan foto kamu. Simpan foto di folder yang sama dengan index.html. -->
+            <img id="profilePhoto" src="foto-profil.jpg" alt="Foto profil Elyka Dewi" onload="this.style.display='block';document.getElementById('photoPlaceholder').style.display='none';" onerror="this.style.display='none';" />
+            <div class="photo-placeholder" id="photoPlaceholder">
+              <div class="initials">ED</div>
+              <strong>Foto Profil</strong>
+              <small>Ganti dengan foto profesional kamu</small>
+            </div>
+          </div>
+          <div class="profile-meta">
+            <div><strong>Elyka Dewi</strong><span>Karawang, Jawa Barat</span></div>
+            <span class="available">● Open to work</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap">
+        <div class="section-head"><div class="kicker">01 / About me</div><h2>Kenali saya lebih dekat.</h2><p class="section-desc">Perkenalan singkat tentang latar belakang dan cara saya bekerja.</p></div>
+        <div class="about-grid">
+          <div class="panel">
+            <p>Saya merupakan lulusan SMK Rosma Karawang jurusan Teknik Komputer dan Jaringan. Saya memiliki pengalaman praktik kerja lapangan di lingkungan produksi serta pengalaman mengerjakan proyek pembelajaran teknologi dan digital marketing.</p>
+            <p style="margin-top:14px">Saya senang mempelajari hal baru, berusaha menyelesaikan tanggung jawab dengan baik, dan terbuka terhadap arahan maupun masukan untuk terus berkembang.</p>
+          </div>
+          <div class="panel">
+            <h3 style="margin-top:0">Informasi singkat</h3>
+            <div class="facts">
+              <div class="fact"><small>Domisili</small><strong>Karawang</strong></div>
+              <div class="fact"><small>Pendidikan</small><strong>SMK / TKJ</strong></div>
+              <div class="fact"><small>Fokus</small><strong>Entry-level</strong></div>
+              <div class="fact"><small>Bahasa</small><strong>Indonesia</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="wrap">
+        <div class="section-head"><div class="kicker">02 / Experience & education</div><h2>Pengalaman dan pendidikan.</h2><p class="section-desc">Pengalaman yang membentuk keterampilan dasar dan etos kerja saya.</p></div>
+        <div class="timeline">
+          <article class="timeline-item">
+            <div class="timeline-date">PRAKTIK KERJA LAPANGAN</div>
+            <div><h3>PT Naigai Shirt Indonesia</h3><div class="sub">Pengalaman PKL · Bidang produksi</div>
+              <ul><li>Membantu pengukuran ukuran pakaian.</li><li>Membantu proses pemotongan kain dan pembersihan noda.</li><li>Melakukan pengecekan produk untuk mendukung kerapian dan kualitas.</li><li>Belajar mengikuti prosedur kerja, menjaga ketelitian, dan bekerja sama dengan tim.</li></ul>
+            </div>
+          </article>
+          <article class="timeline-item">
+            <div class="timeline-date">PENDIDIKAN</div>
+            <div><h3>SMK Rosma Karawang</h3><div class="sub">Teknik Komputer dan Jaringan (TKJ) · 2023–2026*</div>
+              <p>Mempelajari dasar jaringan komputer, konfigurasi perangkat jaringan, teknologi informasi, serta praktik instalasi dan pemeliharaan jaringan.</p>
+            </div>
+          </article>
+        </div>
+        <div class="note">*Periksa dan sesuaikan tahun pendidikan, status kelulusan, serta uraian pengalaman sebelum website dibagikan ke HRD.</div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="wrap">
+        <div class="section-head"><div class="kicker">03 / Selected projects</div><h2>Proyek pembelajaran.</h2><p class="section-desc">Beberapa proyek sekolah yang menunjukkan hal-hal yang pernah saya pelajari dan praktikkan.</p></div>
+        <div class="cards">
+          <article class="project"><div class="project-icon">✿</div><h3>Corn Dog Yummy — Digital Marketing</h3><p>Proyek pembelajaran pemasaran digital yang mencakup pembuatan materi promosi, pengenalan SEO melalui Blogger, copywriting, dan riset pasar sederhana.</p><div class="tags"><span class="tag">Canva</span><span class="tag">Blogger / SEO</span><span class="tag">Copywriting</span><span class="tag">Riset Pasar</span></div></article>
+          <article class="project"><div class="project-icon">⌘</div><h3>Praktik Jaringan Komputer — TKJ</h3><p>Praktik pembelajaran dasar jaringan komputer, pengenalan konfigurasi MikroTik, dan praktik FTTH selama kegiatan pembelajaran di sekolah.</p><div class="tags"><span class="tag">Networking</span><span class="tag">MikroTik Dasar</span><span class="tag">FTTH</span></div></article>
+        </div>
+        <div class="note">Tambahkan screenshot, foto, atau tautan hasil proyek di bagian ini. Pastikan setiap gambar merupakan karya atau dokumentasi yang memang boleh kamu tampilkan.</div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="wrap">
+        <div class="section-head"><div class="kicker">04 / Skills</div><h2>Keahlian yang terus saya kembangkan.</h2><p class="section-desc">Daftar awal berikut perlu disesuaikan dengan kemampuan yang benar-benar kamu kuasai.</p></div>
+        <div class="skills-grid">
+          <div class="skill-box"><h3>✦ Teknologi</h3><ul><li>Dasar jaringan komputer</li><li>Pengenalan MikroTik</li><li>Praktik FTTH</li></ul></div>
+          <div class="skill-box"><h3>✦ Digital</h3><ul><li>Canva</li><li>Dasar Blogger dan SEO</li><li>Copywriting dasar</li></ul></div>
+          <div class="skill-box"><h3>✦ Personal</h3><ul><li>Teliti dan bertanggung jawab</li><li>Kerja sama tim</li><li>Mau belajar dan menerima arahan</li></ul></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap">
+        <div class="contact">
+          <div><div class="kicker">05 / Contact</div><h2>Mari terhubung.</h2><p>Saya terbuka untuk kesempatan kerja dan pengalaman baru. Silakan hubungi saya melalui kontak berikut.</p><p><strong>Email:</strong> <span id="emailText">emailkamu@example.com</span><br><strong>WhatsApp:</strong> <span id="phoneText">08xxxxxxxxxx</span><br><strong>Lokasi:</strong> Karawang, Jawa Barat</p></div>
+          <a class="btn btn-primary" id="emailButton" href="mailto:emailkamu@example.com">Kirim Email ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap">© <span id="year"></span> Elyka Dewi · Personal Portfolio</div></footer>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
